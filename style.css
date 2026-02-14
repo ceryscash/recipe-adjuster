@@ -234,3 +234,98 @@ button.danger { background: #ff4bcc; }
   transform: scale(1.2);
 }
 
+/* ---------- MOBILE FIXES ---------- */
+
+@media (max-width: 700px) {
+
+  /* Page padding */
+  .wrap {
+    margin: 18px auto;
+    width: 94vw;
+  }
+
+  /* Header layout */
+  .header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .logo {
+    width: 70px;
+  }
+
+  .titleRow {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .header h1 {
+    font-size: 22px;
+    line-height: 1.2;
+  }
+
+  /* Cards spacing */
+  .card {
+    padding: 14px;
+  }
+
+  /* Stack ingredient form vertically */
+  .addForm {
+    grid-template-columns: 1fr;
+  }
+
+  .addForm input,
+  .addForm select,
+  .addForm button {
+    width: 100%;
+  }
+
+  /* Rows become vertical blocks */
+  .row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  /* Have + remove button row */
+  .row > div:last-child {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .haveInput {
+    width: 100%;
+    flex: 1;
+  }
+
+  /* Badges wrap instead of overflow */
+  .title {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .warnBadge,
+  .limitBadge,
+  .warnBadgeBtn {
+    font-size: 0.7rem;
+  }
+
+  /* Result text smaller */
+  .big {
+    font-size: 20px;
+  }
+
+  .small {
+    font-size: 13px;
+  }
+
+  /* Info panel padding */
+  .infoPanel {
+    font-size: 0.85rem;
+  }
+
+}
