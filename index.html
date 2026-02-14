@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Double Number</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body {
+      font-family: system-ui, Arial, sans-serif;
+      background: #f3f4f6;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      margin: 0;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,.1);
+      width: 300px;
+      text-align: center;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      font-size: 18px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h2>Double a Number</h2>
+
+    <input id="num" type="number" placeholder="Enter a number">
+
+    <div class="result">
+      Result: <span id="out">—</span>
+    </div>
+  </div>
+
+  <script>
+    const input = document.getElementById("num");
+    const out = document.getElementById("out");
+
+    input.addEventListener("input", () => {
+      const value = Number(input.value);
+
+      if (input.value === "") {
+        out.textContent = "—";
+        return;
+      }
+
+      out.textContent = value * 2;
+    });
+  </script>
+</body>
+</html>
