@@ -43,6 +43,10 @@ const clearAllBtn = document.getElementById("clearAll");
 const makePctEl = document.getElementById("makePct");
 const limitingTextEl = document.getElementById("limitingText");
 
+const howBtn = document.getElementById("howBtn");
+const howPanel = document.getElementById("howPanel");
+const closeHow = document.getElementById("closeHow");
+
 function uid() {
   return Math.random().toString(16).slice(2) + Date.now().toString(16);
 }
@@ -162,8 +166,8 @@ function formatMetricVolume(amount, unit) {
 }
 
 function formatDisplay(amount, unit, name = "") {
-  if (unit === "tsp" || unit === "tbsp" || unit === "cup")
-    return formatVolume(amount, unit);
+  if (unit === "cup") return formatCups(amount);
+  if (unit === "tsp" || unit === "tbsp") return formatVolume(amount, unit);
 
   if (unit === "g" || unit === "kg")
     return formatMass(amount, unit);
@@ -191,6 +195,76 @@ function computeScale() {
 
   return { scale, limiting: limiting.it };
 }
+howBtn.addEventListener("click", () => {
+  howPanel.hidden = false;
+});
+
+closeHow.addEventListener("click", () => {
+  howPanel.hidden = true;
+});
+
+
+
+function parseQuantity(value) {
+  value = value.trim().replace(/\s+/g, " "); 
+
+  let m = value.match(/^(\d+)\s+(\d+)\/(\d+)$/);
+  if (m) {
+    const whole = Number(m[1]);
+    const num = Number(m[2]);
+    const den = Number(m[3]);
+    if (den === 0) return NaN;
+    return whole + num / den;
+  }
+
+  m = value.match(/^(\d+)\/(\d+)$/);
+  if (m) {
+    const num = Number(m[1]);
+    const den = Number(m[2]);
+    if (den === 0) return NaN;
+    return num / den;
+  }
+
+  const n = Number(value);
+  return Number.isFinite(n) ? n : NaN;
+}
+
+function formatNiceFraction(x, denoms = [2, 3, 4, 6, 8, 12]) {
+  const sign = x < 0 ? "-" : "";
+  x = Math.abs(x);
+
+  const whole = Math.floor(x + 1e-9);
+  const frac = x - whole;
+
+  if (frac < 1e-6) return sign + String(whole);
+
+  let best = null;
+  for (const d of denoms) {
+    const n = Math.round(frac * d);
+    const err = Math.abs(frac - n / d);
+    if (!best || err < best.err) best = { n, d, err };
+  }
+
+  if (!best || best.err > 0.03) return sign + formatAmount(x);
+
+  if (best.n === best.d) return sign + String(whole + 1);
+
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+  const g = gcd(best.n, best.d);
+  const n = best.n / g;
+  const d = best.d / g;
+
+  if (whole === 0) return `${sign}${n}/${d}`;
+  return `${sign}${whole} ${n}/${d}`;
+}
+
+function formatCups(amount) {
+  const s = formatNiceFraction(amount);
+  const n = Number(amount);
+  const isOne = Math.abs(n - 1) < 1e-6;
+  return `${s} ${isOne ? "cup" : "cups"}`;
+}
+
 
 function computeEggSnapScaleForItem(item, baseScale) {
   if (item.unit !== "unit" || item.amount <= 0) return null;
@@ -233,7 +307,7 @@ addForm.addEventListener("submit", (e) => {
   e.preventDefault();
 
   const name = nameEl.value.trim();
-  const amount = Number(amountEl.value);
+  const amount = parseQuantity(amountEl.value);
   const unit = unitEl.value;
 
   if (!name) return;
@@ -293,11 +367,6 @@ document.addEventListener("mousedown", (e) => {
 });
 
 
-document.addEventListener("click", (e) => {
-  if (!e.target.closest(".autocomplete")) {
-    suggestionsEl.innerHTML = "";
-  }
-});
 
 listLeft.addEventListener("click", (e) => {
   const btn = e.target.closest("[data-remove]");
@@ -393,6 +462,10 @@ function renderLeft() {
     listLeft.appendChild(li);
   }
 }
+function eggWord(n) {
+  return n === 1 ? "egg" : "eggs";
+}
+
 
 function renderRight() {
   const { scale: baseScale, limiting } = computeScale();
@@ -429,11 +502,11 @@ function renderRight() {
       const snap = computeEggSnapScaleForItem(it, baseScale);
       if (snap) {
         snapButtonHtml = `
-          <button class="snapBtn" type="button"
+          <button class="snapBtn warnBadgeBtn" type="button"
             data-snap-egg="${it.id}"
             data-snap-scale="${snap.newScale}"
             data-snap-whole="${snap.whole}">
-            adjust to ${snap.whole} egg(s)
+            adjust to suit ${snap.whole} ${eggWord(snap.whole)}?
           </button>
         `;
       }
@@ -443,8 +516,8 @@ function renderRight() {
       <div class="rowMain">
         <div class="title">
           ${escapeHtml(it.name)}
-          ${isLimit ? `<span class="limitBadge">limiting</span>` : ""}
-          ${warn ? `<span class="warnBadge">awkward: ${formatAmount(scaledAmount)} egg(s)</span>` : ""}
+          ${isLimit ? `<span class="limitBadge">limiting ingredient</span>` : ""}
+          ${warn ? `<span class="warnBadge"> ${formatAmount(scaledAmount)} eggs</span>` : ""}
           ${snapButtonHtml}
         </div>
         <div class="sub">${formatDisplay(scaledAmount, it.unit, it.name)}</div>

@@ -1,11 +1,20 @@
-:root { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
-body { margin: 0; background: #f6f7fb; color: #111827; }
+
+:root {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #eee5ff;
+  color: #764bc6;
+}
 .wrap { width: min(1000px, 92vw); margin: 32px auto; }
 .header h1 { margin: 0 0 6px; font-size: 32px; }
-.header p { margin: 0 0 18px; color: #6b7280; }
+.header p { margin: 0 0 18px; color: #4c2299; }
+
 
 .card {
-  background: white;
+  background: #f9f6ff;
   border-radius: 16px;
   padding: 16px;
   box-shadow: 0 10px 25px rgba(0,0,0,.08);
@@ -17,22 +26,30 @@ label { font-size: 14px; color: #374151; }
 input, select {
   padding: 10px 12px;
   border-radius: 10px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #764bc6;
   font-size: 14px;
 }
+h1, h2 {
+  font-weight: 600;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
 
 button {
   padding: 10px 12px;
   border: 0;
   border-radius: 10px;
   cursor: pointer;
-  background: #111827;
+  background: #9c6cf5;
   color: white;
 }
-button:hover { opacity: .92; }
+button:hover { opacity: .90; }
 button.ghost { background: transparent; color: #6b7280; padding: 6px 10px; }
 button.ghost:hover { background: #f3f4f6; }
-button.danger { background: #b91c1c; }
+button.danger { background: #ff4bcc; }
 
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
@@ -45,13 +62,13 @@ button.danger { background: #b91c1c; }
   grid-template-columns: 1fr auto;
   align-items: center;
   padding: 10px 12px;
-  border: 1px solid #eef2f7;
+  border: 1px solid #ebe0ff;
   border-radius: 12px;
 }
 .rowMain .title { font-weight: 600; }
-.rowMain .sub { color: #6b7280; font-size: 14px; margin-top: 2px; }
+.rowMain .sub { color: #9b8eb4; font-size: 14px; margin-top: 2px; }
 .big { font-size: 20px; font-weight: 700; }
-.small { color: #6b7280; font-size: 14px; }
+.small { color: #9b8eb4; font-size: 14px; }
 
 
 .badge {
@@ -68,17 +85,17 @@ button.danger { background: #b91c1c; }
   width: 110px;
 }
 .limitRow {
-  border: 2px solid #facc15 !important;
+  border: 2px solid #fff64b !important;
   background: #fef9c3;
 }
 
 .warnRow {
-  border: 2px solid #dc2626 !important;
-  background: #fee2e2;
+  border: 2px solid #ffbaeb !important;
+  background: rgb(254, 226, 249);
 }
 
 .limitBadge {
-  background: #facc15;
+  background: #e7dd32;
   color: #111827;
   padding: 2px 8px;
   border-radius: 999px;
@@ -87,7 +104,7 @@ button.danger { background: #b91c1c; }
 }
 
 .warnBadge {
-  background: #dc2626;
+  background: #e16fc0;
   color: white;
   padding: 2px 8px;
   border-radius: 999px;
@@ -121,3 +138,99 @@ button.danger { background: #b91c1c; }
 .suggestion:hover {
   background: #f3f4f6;
 }
+.warnBadgeBtn {
+  background: #ffffff;
+  border: 2px solid #cb50a8;
+  color: #cf4fab;
+
+  padding: 2px 8px;
+  border-radius: 999px;
+
+  font-size: 0.75rem;
+  line-height: 1.2;
+
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+
+.warnBadgeBtn:hover {
+  background: #ffcaf0;
+}
+
+
+.warnBadgeBtn:active {
+  transform: scale(0.97);
+}
+.footer {
+  text-align: center;
+  margin-top: 40px;
+  padding: 20px 0;
+  font-size: 0.8rem;
+  color: #777;
+}
+.header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.logo {
+  width: 90px;      
+  height: auto;
+  flex-shrink: 0;
+}
+
+.headerText h1 {
+  margin: 0 0 6px 0;
+}
+
+.headerText p {
+  margin: 2px 0;
+}
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.infoBtn {
+  background: #f6ee94;
+  border: 3px solid #f7c82f;
+  color: #b67300;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.infoBtn:hover {
+  background: #ffd447;
+}
+
+.infoPanel {
+  position: relative;
+  margin-top: 15px;
+  padding: 20px 18px 18px 18px;
+  border-radius: 14px;
+  background: #fff6fa;
+  border: 1px solid #ffd2e3;
+  font-size: 0.9rem;
+}
+
+.closeHow {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #a06;
+}
+
+.closeHow:hover {
+  transform: scale(1.2);
+}
+
