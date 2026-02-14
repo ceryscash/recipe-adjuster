@@ -12,6 +12,9 @@ body {
 .header h1 { margin: 0 0 6px; font-size: 32px; }
 .header p { margin: 0 0 18px; color: #4c2299; }
 
+*, *::before, *::after {
+  box-sizing: border-box;
+}
 
 .card {
   background: #f9f6ff;
@@ -234,17 +237,14 @@ button.danger { background: #ff4bcc; }
   transform: scale(1.2);
 }
 
-/* ---------- MOBILE FIXES ---------- */
 
 @media (max-width: 700px) {
 
-  /* Page padding */
   .wrap {
     margin: 18px auto;
     width: 94vw;
   }
 
-  /* Header layout */
   .header {
     flex-direction: column;
     align-items: center;
@@ -266,12 +266,10 @@ button.danger { background: #ff4bcc; }
     line-height: 1.2;
   }
 
-  /* Cards spacing */
   .card {
     padding: 14px;
   }
 
-  /* Stack ingredient form vertically */
   .addForm {
     grid-template-columns: 1fr;
   }
@@ -282,13 +280,11 @@ button.danger { background: #ff4bcc; }
     width: 100%;
   }
 
-  /* Rows become vertical blocks */
   .row {
     grid-template-columns: 1fr;
     gap: 8px;
   }
 
-  /* Have + remove button row */
   .row > div:last-child {
     display: flex;
     justify-content: space-between;
@@ -300,7 +296,6 @@ button.danger { background: #ff4bcc; }
     flex: 1;
   }
 
-  /* Badges wrap instead of overflow */
   .title {
     display: flex;
     flex-wrap: wrap;
@@ -314,7 +309,6 @@ button.danger { background: #ff4bcc; }
     font-size: 0.7rem;
   }
 
-  /* Result text smaller */
   .big {
     font-size: 20px;
   }
@@ -323,7 +317,6 @@ button.danger { background: #ff4bcc; }
     font-size: 13px;
   }
 
-  /* Info panel padding */
   .infoPanel {
     font-size: 0.85rem;
   }
