@@ -66,8 +66,8 @@ button.danger { background: #ff4bcc; }
   border-radius: 12px;
 }
 .rowMain .title { font-weight: 600; }
-.rowMain .sub { color: #9b8eb4; font-size: 14px; margin-top: 2px; }
-.big { font-size: 20px; font-weight: 700; }
+.rowMain .sub { color: #000000; font-size: 14px; margin-top: 2px; }
+.big { font-size: 25px; font-weight: 1500; }
 .small { color: #9b8eb4; font-size: 14px; }
 
 
